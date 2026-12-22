@@ -239,7 +239,7 @@ content.
 - **`extract-zip`** — 8 high advisories in `npm audit`, all from this one root, which has no fixed release at any
   version. Reaches the tree via `astro-icon` → `@iconify/tools` (build time) and `@lhci/cli` → puppeteer (dev only);
   neither runs in the SSR server. Accepted rather than downgrading `astro-icon` to 0.8.2 as `audit fix --force` wants.
-- **TypeScript is pinned to 6.x** — `@astrojs/check@0.9.10`, the latest release, peers `typescript ^5 || ^6`, so TS 7
+- **TypeScript is pinned to 6.x** — `@astrojs/check@0.9.12`, the latest release, peers `typescript ^5 || ^6`, so TS 7
   fails resolution outright. Retry when upstream updates.
 - **Placeholder assets and legal text** ship as placeholders by design; both need replacing per deploy (see README).
 
