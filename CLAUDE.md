@@ -221,7 +221,8 @@ content.
   banner before the TTL expires; it ships `hidden` and the banner script unhides it, so it is never a dead control
   with JS off. Any new trigger just needs that data attribute.
 - **Trailing slashes**: `trailingSlash: 'never'`. Keep internal hrefs bare.
-- **Sitemap**: `@astrojs/sitemap` filters routes containing `/_`; `robots.txt` comes from `astro-robots-txt`.
+- **Sitemap**: `@astrojs/sitemap` filters routes containing `/_`; `robots.txt` is the prerendered endpoint `src/pages/robots.txt.ts`.
+- **npm overrides**: `domutils`, `css-what` and `css-select` are forced to patched releases because Astro and `astro-icon` still pull vulnerable ones. Drop them once `npm audit` stays clean without them.
   `/health` is an endpoint (`health.ts`), so it never enters the sitemap.
 - **Legal pages** match on `article h1` + `article .prose` in E2E. `.prose` styling is hand-written in
   `LegalDocument.astro` because `@tailwindcss/typography` is not a dependency — no `prose-*` utility resolves.

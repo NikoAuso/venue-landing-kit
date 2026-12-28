@@ -2,7 +2,6 @@
 import { defineConfig } from 'astro/config';
 import { loadEnv } from 'vite';
 import sitemap from '@astrojs/sitemap';
-import robotsTxt from 'astro-robots-txt';
 import tailwindcss from '@tailwindcss/vite';
 import node from '@astrojs/node';
 import icon from 'astro-icon';
@@ -30,10 +29,6 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) => !page.includes('/_'),
-    }),
-    robotsTxt({
-      sitemap: `${siteUrl}/sitemap-index.xml`,
-      policy: [{ userAgent: '*', allow: '/' }],
     }),
     icon(),
   ],
