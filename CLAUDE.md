@@ -51,7 +51,7 @@ Vitest for unit tests, Playwright for E2E, Lighthouse config (`lighthouserc.json
 | `npm run screenshots`       | Rebuilds `.github/screenshots/` (README images) from the `/demo/<preset>` routes. Manual.                              |
 
 Run a single E2E spec: `npx playwright test --config tests/e2e/playwright.config.ts tests/e2e/homepage.spec.ts`. Add
-`--ui` for UI mode. Specs: `cookie`, `cta`, `degraded`, `empty`, `homepage`, `legal`, `public`. **The homepage and
+`--ui` for UI mode. Specs: `cookie`, `cta`, `degraded`, `empty`, `gallery`, `homepage`, `legal`, `public`. **The homepage and
 empty specs derive their expectations from the committed `site.content.ts`** (anchor ids, section presence, fallback
 copy from `FALLBACK_COPY`): re-theming the deploy — the product's founding operation — skips what no longer exists
 instead of failing. Never hardcode deploy copy or anchors in a spec.
