@@ -56,7 +56,7 @@ empty specs derive their expectations from the committed `site.content.ts`** (an
 copy from `FALLBACK_COPY`): re-theming the deploy — the product's founding operation — skips what no longer exists
 instead of failing. Never hardcode deploy copy or anchors in a spec.
 
-CI (`.github/workflows/ci.yml`) runs `quality` (check → lint → **format:check** → unit) and `e2e` (all three suites).
+CI (`.github/workflows/ci.yml`) runs `quality` (`npm audit` high+ → check → lint → **format:check** → unit) and `e2e` (all three suites).
 `.github/workflows/pages.yml` publishes the demo to GitHub Pages on every push to `main`: it boots the SSR build in
 DEMO_MODE and mirrors it with `wget --convert-links` (no static build mode), so every route it ships must be
 reachable by links from `/` or `/demo/piscina`.
@@ -222,8 +222,8 @@ content.
   with JS off. Any new trigger just needs that data attribute.
 - **Trailing slashes**: `trailingSlash: 'never'`. Keep internal hrefs bare.
 - **Sitemap**: `@astrojs/sitemap` filters routes containing `/_`; `robots.txt` is the prerendered endpoint `src/pages/robots.txt.ts`.
-- **npm overrides**: `domutils`, `css-what` and `css-select` are forced to patched releases because Astro and `astro-icon` still pull vulnerable ones. Drop them once `npm audit` stays clean without them.
   `/health` is an endpoint (`health.ts`), so it never enters the sitemap.
+- **npm overrides**: `domutils`, `css-what` and `css-select` are forced to patched releases because Astro and `astro-icon` still pull vulnerable ones. Drop them once `npm audit` stays clean without them.
 - **Legal pages** match on `article h1` + `article .prose` in E2E. `.prose` styling is hand-written in
   `LegalDocument.astro` because `@tailwindcss/typography` is not a dependency — no `prose-*` utility resolves.
 - **Caching `null`**: `null` results cache with the same TTL as successes, so an outage doesn't make every pageview
@@ -237,9 +237,6 @@ content.
 
 ## Known issues
 
-- **`extract-zip`** — 8 high advisories in `npm audit`, all from this one root, which has no fixed release at any
-  version. Reaches the tree via `astro-icon` → `@iconify/tools` (build time) and `@lhci/cli` → puppeteer (dev only);
-  neither runs in the SSR server. Accepted rather than downgrading `astro-icon` to 0.8.2 as `audit fix --force` wants.
 - **TypeScript is pinned to 6.x** — `@astrojs/check@0.9.12`, the latest release, peers `typescript ^5 || ^6`, so TS 7
   fails resolution outright. Retry when upstream updates.
 - **Placeholder assets and legal text** ship as placeholders by design; both need replacing per deploy (see README).
