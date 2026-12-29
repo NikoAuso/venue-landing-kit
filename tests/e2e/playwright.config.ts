@@ -1,6 +1,7 @@
 import { defineConfig } from '@playwright/test';
 
 const BASE_URL = 'http://127.0.0.1:14321';
+const DEMO_URL = 'http://127.0.0.1:14323';
 const MOCK_URL = 'http://127.0.0.1:18000/api/public/v1';
 const TOKEN = 'test-token';
 const FACILITY_SLUG = 'test-facility';
@@ -10,7 +11,14 @@ export default defineConfig({
   testDir: '.',
   testIgnore:
     MODE === 'empty'
-      ? ['cta.spec.ts', 'homepage.spec.ts', 'legal.spec.ts', 'public.spec.ts', 'degraded.spec.ts']
+      ? [
+          'cta.spec.ts',
+          'gallery.spec.ts',
+          'homepage.spec.ts',
+          'legal.spec.ts',
+          'public.spec.ts',
+          'degraded.spec.ts',
+        ]
       : ['empty.spec.ts', 'degraded.spec.ts'],
   fullyParallel: false,
   reporter: 'list',
@@ -45,6 +53,19 @@ export default defineConfig({
         FACILITY_SLUG,
         PUBLIC_SITE_URL: BASE_URL,
         CACHE_TTL_SECONDS: '1',
+      },
+    },
+    {
+      // Same build in DEMO_MODE: /demo/<preset> is the only way to reach the
+      // sections the active preset does not enable (see gallery.spec.ts).
+      command: 'node ../../dist/server/entry.mjs',
+      url: DEMO_URL,
+      reuseExistingServer: false,
+      env: {
+        DEMO_MODE: 'true',
+        HOST: '127.0.0.1',
+        PORT: '14323',
+        PUBLIC_SITE_URL: DEMO_URL,
       },
     },
   ],
